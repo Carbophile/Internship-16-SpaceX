@@ -2,14 +2,20 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Layout } from "./layout/Layout";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Home } from "./pages/Home";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      staleTime: 1000 * 60 * 5,
+    },
+  },
+});
 
-// Inline pages for now - spaghetti style
-const Home = () => <div className="p-8"><h1>Home</h1><p>Welcome to SpaceX Control</p></div>;
-const Launches = () => <div className="p-8"><h1>Launches</h1><p>List of missions...</p></div>;
-const Ships = () => <div className="p-8"><h1>Ships</h1><p>List of ships...</p></div>;
-const NotFound = () => <div className="p-8"><h1>404</h1><p>Not Found</p></div>;
+const Launches = () => <div className="p-20 text-center"><h1>Launches Page</h1><p>Under construction...</p></div>;
+const Ships = () => <div className="p-20 text-center"><h1>Ships Page</h1><p>Under construction...</p></div>;
+const NotFound = () => <div className="p-20 text-center"><h1>404</h1><p>Not Found</p></div>;
 
 function App() {
   return (
