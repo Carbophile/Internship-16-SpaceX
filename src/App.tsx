@@ -4,6 +4,7 @@ import { Layout } from "./layout/Layout";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Home } from "./pages/Home";
 import { Launches } from "./pages/Launches";
+import { LaunchDetail } from "./pages/LaunchDetail";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,7 +27,7 @@ function App() {
             <Route path="/" element={<Layout />}>
               <Route index element={<Home />} />
               <Route path="launches" element={<Launches />} />
-              <Route path="launches/:id" element={<div className="p-20">Launch Detail</div>} />
+              <Route path="launches/:id" element={<LaunchDetail />} />
               <Route path="ships" element={<Ships />} />
               <Route path="*" element={<NotFound />} />
             </Route>
