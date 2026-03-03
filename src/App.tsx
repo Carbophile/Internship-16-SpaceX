@@ -7,6 +7,8 @@ import { Launches } from "./pages/Launches";
 import { LaunchDetail } from "./pages/LaunchDetail";
 import { Ships } from "./pages/Ships";
 
+import { ShipDetail } from "./pages/ShipDetail";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -29,7 +31,7 @@ function App() {
               <Route path="launches" element={<Launches />} />
               <Route path="launches/:id" element={<LaunchDetail />} />
               <Route path="ships" element={<Ships />} />
-              <Route path="ships/:id" element={<div className="p-20">Ship Detail</div>} />
+              <Route path="ships/:id" element={<ShipDetail />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
