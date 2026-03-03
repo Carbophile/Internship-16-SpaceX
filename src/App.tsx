@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Home } from "./pages/Home";
 import { Launches } from "./pages/Launches";
 import { LaunchDetail } from "./pages/LaunchDetail";
+import { Ships } from "./pages/Ships";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,7 +16,6 @@ const queryClient = new QueryClient({
   },
 });
 
-const Ships = () => <div className="p-20 text-center"><h1>Ships Page</h1><p>Under construction...</p></div>;
 const NotFound = () => <div className="p-20 text-center"><h1>404</h1><p>Not Found</p></div>;
 
 function App() {
@@ -29,6 +29,7 @@ function App() {
               <Route path="launches" element={<Launches />} />
               <Route path="launches/:id" element={<LaunchDetail />} />
               <Route path="ships" element={<Ships />} />
+              <Route path="ships/:id" element={<div className="p-20">Ship Detail</div>} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
