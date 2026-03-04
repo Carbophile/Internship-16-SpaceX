@@ -1,33 +1,18 @@
 import { useParams, Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { Launch } from "../types";
+import { useLaunch } from "../hooks/useLaunches";
+import { withLoading } from "../hoc/withLoading";
 import { ArrowLeft, Youtube, Calendar, Rocket as RocketIcon, Info, ExternalLink } from "lucide-react";
+import { Launch } from "../types";
 
-interface Rocket {
-  name: string;
-  id: string;
+interface Props {
+  data: {
+    launch: Launch;
+    rocket: { name: string; id: string };
+  };
 }
 
-const fetchLaunchDetails = async (id: string) => {
-  const launchRes = await axios.get<Launch>(`https://api.spacexdata.com/v4/launches/${id}`);
-  const rocketRes = await axios.get<Rocket>(`https://api.spacexdata.com/v4/rockets/${launchRes.data.rocket}`);
-  return { launch: launchRes.data, rocket: rocketRes.data };
-};
-
-export const LaunchDetail = () => {
-  const { id } = useParams();
-
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["launch", id],
-    queryFn: () => fetchLaunchDetails(id!),
-    enabled: !!id,
-  });
-
-  if (isLoading) return <div className="p-20 text-center animate-pulse text-2xl font-mono">RETRIEVING MISSION DATA...</div>;
-  if (isError) return <div className="p-20 text-center text-red-500">Error loading mission details.</div>;
-
-  const { launch, rocket } = data!;
+const LaunchDetailView = ({ data }: Props) => {
+  const { launch, rocket } = data;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -115,10 +100,6 @@ export const LaunchDetail = () => {
             <section className="bg-rose-500/5 border border-rose-500/20 p-8 rounded-3xl">
               <h2 className="text-xl font-bold text-rose-500 mb-4 uppercase tracking-wider">Failure Report</h2>
               <p className="text-rose-900 dark:text-rose-200 leading-relaxed italic">
-                {/* 
-                  The API v4 launch object sometimes has failure info in a failures array.
-                  In v4 it is launch.failures: { time: number, altitude: number, reason: string }[]
-                */}
                 {(launch as any).failures?.[0]?.reason || "System anomaly during flight."}
               </p>
             </section>
@@ -142,4 +123,13 @@ export const LaunchDetail = () => {
       </div>
     </div>
   );
+};
+
+const LaunchDetailWithLoading = withLoading(LaunchDetailView);
+
+export const LaunchDetail = () => {
+  const { id } = useParams();
+  const { data, isLoading, error } = useLaunch(id!);
+
+  return <LaunchDetailWithLoading data={data as Props["data"]} isLoading={isLoading} error={error} />;
 };
