@@ -8,6 +8,7 @@ import { LaunchDetail } from "./pages/LaunchDetail";
 import { Ships } from "./pages/Ships";
 
 import { ShipDetail } from "./pages/ShipDetail";
+import { NotFound } from "./pages/NotFound";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,8 +18,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-const NotFound = () => <div className="p-20 text-center"><h1>404</h1><p>Not Found</p></div>;
 
 function App() {
   return (
