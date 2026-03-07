@@ -1,24 +1,14 @@
 import { useParams, Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import { useShip } from "../hooks/useShips";
+import { withLoading } from "../hoc/withLoading";
 import { Ship } from "../types";
 import { ArrowLeft, Anchor, MapPin, Hash, Weight, Activity, Calendar } from "lucide-react";
 
-export const ShipDetail = () => {
-  const { id } = useParams();
+interface Props {
+  data: Ship;
+}
 
-  const { data: ship, isLoading, isError } = useQuery({
-    queryKey: ["ship", id],
-    queryFn: async () => {
-      const res = await axios.get<Ship>(`https://api.spacexdata.com/v4/ships/${id}`);
-      return res.data;
-    },
-    enabled: !!id,
-  });
-
-  if (isLoading) return <div className="p-20 text-center animate-pulse text-2xl font-mono">LINKING SATELLITE FEED...</div>;
-  if (isError) return <div className="p-20 text-center text-red-500">Error loading ship details.</div>;
-
+const ShipDetailView = ({ data: ship }: Props) => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <Link to="/ships" className="inline-flex items-center gap-2 text-slate-500 hover:text-brand transition-colors mb-8 group font-medium">
@@ -91,3 +81,12 @@ const InfoCard = ({ icon, label, value }: { icon: React.ReactNode, label: string
     </div>
   </div>
 );
+
+const ShipDetailWithLoading = withLoading(ShipDetailView);
+
+export const ShipDetail = () => {
+  const { id } = useParams();
+  const { data, isLoading, error } = useShip(id!);
+
+  return <ShipDetailWithLoading data={data as Ship} isLoading={isLoading} error={error} />;
+};
