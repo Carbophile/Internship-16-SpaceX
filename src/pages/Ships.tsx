@@ -1,26 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { useInfiniteQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { Ship, PaginatedResponse } from "../types";
+import { useShips } from "../hooks/useShips";
 import { Search, Anchor, Activity, Info } from "lucide-react";
-
-const fetchShips = async ({ pageParam = 1, queryKey }: any) => {
-  const [_key, search] = queryKey;
-  const query: any = {};
-  if (search) {
-    query.name = { $regex: search, $options: "i" };
-  }
-
-  const response = await axios.post<PaginatedResponse<Ship>>("https://api.spacexdata.com/v4/ships/query", {
-    query,
-    options: {
-      page: pageParam,
-      limit: 10,
-    },
-  });
-  return response.data;
-};
 
 export const Ships = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -34,12 +15,7 @@ export const Ships = () => {
     isFetchingNextPage,
     isLoading,
     isError,
-  } = useInfiniteQuery({
-    queryKey: ["ships", search],
-    queryFn: fetchShips,
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) => (lastPage.hasNextPage ? lastPage.nextPage : undefined),
-  });
+  } = useShips(search);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -51,10 +27,7 @@ export const Ships = () => {
       { threshold: 1.0 }
     );
 
-    if (loadMoreRef.current) {
-      observer.observe(loadMoreRef.current);
-    }
-
+    if (loadMoreRef.current) observer.observe(loadMoreRef.current);
     return () => observer.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
@@ -85,7 +58,7 @@ export const Ships = () => {
           ))}
         </div>
       ) : isError ? (
-        <div className="text-center py-20 text-red-500">Failed to load ships.</div>
+        <div className="text-center py-20 text-red-500 font-mono uppercase">Link failure with orbital shipyard</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {data?.pages.map((page) =>
@@ -138,9 +111,9 @@ export const Ships = () => {
         {isFetchingNextPage ? (
           <div className="inline-block w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
         ) : hasNextPage ? (
-          <div className="text-slate-400 font-mono text-sm uppercase tracking-widest">Scroll for more fleet</div>
+          <div className="text-slate-400 font-mono text-sm uppercase tracking-widest animate-pulse">Scanning more vessels...</div>
         ) : !isLoading && (
-          <div className="text-slate-400 font-mono text-sm uppercase tracking-widest">End of fleet registry</div>
+          <div className="text-slate-400 font-mono text-sm uppercase tracking-widest">Registry synchronized</div>
         )}
       </div>
     </div>
