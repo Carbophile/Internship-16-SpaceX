@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useLaunch } from "../hooks/useLaunches";
 import { withLoading } from "../hoc/withLoading";
 import { ArrowLeft, Youtube, Calendar, Rocket as RocketIcon, Info, ExternalLink } from "lucide-react";
-import { Launch } from "../types";
+import type { Launch } from "../types";
 
 interface Props {
   data: {

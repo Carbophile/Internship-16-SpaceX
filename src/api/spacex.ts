@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Launch, PaginatedResponse, Ship } from "../types";
+import type { Launch, PaginatedResponse, Ship } from "../types";
 
 const API_URL = "https://api.spacexdata.com/v4";
 

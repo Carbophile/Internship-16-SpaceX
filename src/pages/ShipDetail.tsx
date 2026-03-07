@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useShip } from "../hooks/useShips";
 import { withLoading } from "../hoc/withLoading";
-import { Ship } from "../types";
+import type { Ship } from "../types";
 import { ArrowLeft, Anchor, MapPin, Hash, Weight, Activity, Calendar } from "lucide-react";
 
 interface Props {
