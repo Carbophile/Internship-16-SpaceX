@@ -41,26 +41,26 @@ const ShipDetailView = ({ data: ship }: Props) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <InfoCard icon={<MapPin />} label="Home Port" value={ship?.home_port} />
             <InfoCard icon={<Activity />} label="Status" value={ship?.status || "Unknown"} />
-            <InfoCard icon={<Hash />} label="MMSI" value={(ship as any).mmsi || "N/A"} />
-            <InfoCard icon={<Weight />} label="Mass" value={(ship as any).mass_kg ? `${(ship as any).mass_kg.toLocaleString()} kg` : "N/A"} />
-            <InfoCard icon={<Calendar />} label="Built" value={(ship as any).year_built || "N/A"} />
-            <InfoCard icon={<Anchor />} label="Roles" value={(ship as any).roles?.join(", ") || "N/A"} />
+            <InfoCard icon={<Hash />} label="MMSI" value={ship?.mmsi?.toString() || "N/A"} />
+            <InfoCard icon={<Weight />} label="Mass" value={ship?.mass_kg ? `${ship.mass_kg.toLocaleString()} kg` : "N/A"} />
+            <InfoCard icon={<Calendar />} label="Built" value={ship?.year_built?.toString() || "N/A"} />
+            <InfoCard icon={<Anchor />} label="Roles" value={ship?.roles?.join(", ") || "N/A"} />
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/30 p-8 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <div className="bg-slate-50 dark:bg-white/5 backdrop-blur-2xl p-8 rounded-3xl border border-slate-200 dark:border-white/10">
             <h3 className="text-lg font-bold mb-4 uppercase tracking-wider text-slate-400">Technical Registry</h3>
             <div className="space-y-4 font-mono text-sm">
               <div className="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                 <span className="text-slate-500">IMO</span>
-                <span className="font-bold">{(ship as any).imo || "---"}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{ship?.imo || "---"}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                 <span className="text-slate-500">ABS</span>
-                <span className="font-bold">{(ship as any).abs || "---"}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{ship?.abs || "---"}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Class</span>
-                <span className="font-bold">{(ship as any).class || "---"}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{ship?.class || "---"}</span>
               </div>
             </div>
           </div>
@@ -70,7 +70,13 @@ const ShipDetailView = ({ data: ship }: Props) => {
   );
 };
 
-const InfoCard = ({ icon, label, value }: { icon: React.ReactNode, label: string, value: any }) => (
+interface InfoCardProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+}
+
+const InfoCard = ({ icon, label, value }: InfoCardProps) => (
   <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-start gap-4 shadow-sm hover:shadow-md transition-shadow">
     <div className="p-3 bg-brand/10 rounded-xl text-brand">
       {icon}

@@ -2,17 +2,25 @@ import { useParams, Link } from "react-router-dom";
 import { useLaunch } from "../hooks/useLaunches";
 import { withLoading } from "../hoc/withLoading";
 import { ArrowLeft, Youtube, Calendar, Rocket as RocketIcon, Info, ExternalLink } from "lucide-react";
-import type { Launch } from "../types";
+import type { Launch, Rocket } from "../types";
 
 interface Props {
   data: {
     launch: Launch;
-    rocket: { name: string; id: string };
+    rocket: Rocket;
   };
 }
 
 const LaunchDetailView = ({ data }: Props) => {
   const { launch, rocket } = data;
+
+  const getStatus = () => {
+    if (launch.upcoming) return { label: "Upcoming Mission", class: "bg-blue-500/10 text-blue-500" };
+    if (launch.success) return { label: "Successful Mission", class: "bg-emerald-500/10 text-emerald-500" };
+    return { label: "Mission Failure", class: "bg-rose-500/10 text-rose-500" };
+  };
+
+  const status = getStatus();
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -44,10 +52,8 @@ const LaunchDetailView = ({ data }: Props) => {
                   <span className="font-medium">{rocket.name}</span>
                 </div>
                 <div className="pt-2">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
-                    launch.success ? "bg-emerald-500/10 text-emerald-500" : "bg-rose-500/10 text-rose-500"
-                  }`}>
-                    {launch.success ? "Successful Mission" : "Mission Failure"}
+                  <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${status.class}`}>
+                    {status.label}
                   </span>
                 </div>
               </div>
@@ -92,15 +98,15 @@ const LaunchDetailView = ({ data }: Props) => {
               Mission Details
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/30 p-8 rounded-3xl border border-slate-200 dark:border-slate-800">
-              {launch.details || "No official details available for this mission."}
+              {launch.details || "No mission description provided by SpaceX for this flight."}
             </p>
           </section>
 
-          {!launch.success && launch.details && (
+          {!launch.success && !launch.upcoming && launch.failures && launch.failures.length > 0 && (
             <section className="bg-rose-500/5 border border-rose-500/20 p-8 rounded-3xl">
               <h2 className="text-xl font-bold text-rose-500 mb-4 uppercase tracking-wider">Failure Report</h2>
               <p className="text-rose-900 dark:text-rose-200 leading-relaxed italic">
-                {(launch as any).failures?.[0]?.reason || "System anomaly during flight."}
+                {launch.failures[0].reason}
               </p>
             </section>
           )}

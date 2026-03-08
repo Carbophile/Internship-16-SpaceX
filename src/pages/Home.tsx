@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { spacexApi } from "../api/spacex";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { useAllLaunches } from "../hooks/useLaunches";
+import type { Launch } from "../types";
 
 export const Home = () => {
   const { data: company, isLoading: companyLoading } = useQuery({
@@ -23,8 +24,8 @@ export const Home = () => {
   const { data: allLaunches } = useAllLaunches();
 
   const chartData = allLaunches ? Object.entries(
-    allLaunches.reduce((acc: any, launch) => {
-      const year = new Date(launch.date_utc).getFullYear();
+    allLaunches.reduce((acc: Record<string, number>, launch: Launch) => {
+      const year = new Date(launch.date_utc).getFullYear().toString();
       acc[year] = (acc[year] || 0) + 1;
       return acc;
     }, {})
@@ -126,7 +127,7 @@ export const Home = () => {
   );
 };
 
-const Stat = ({ label, value }: { label: string; value: any }) => (
+const Stat = ({ label, value }: { label: string; value: string | number }) => (
   <div className="flex flex-col gap-1">
     <span className="text-slate-400 dark:text-slate-300">{label}</span>
     <span className="text-slate-900 dark:text-white text-base font-bold">{value}</span>

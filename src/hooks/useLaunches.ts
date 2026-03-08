@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { spacexApi } from "../api/spacex";
+import type { Rocket } from "../types";
 
 export const useLaunches = (page: number, search: string, filter: string) => {
   return useQuery({
@@ -17,7 +18,7 @@ export const useLaunch = (id: string) => {
     queryFn: async () => {
       const { data: launch } = await spacexApi.getLaunch(id);
       const { data: rocket } = await spacexApi.getRocket(launch.rocket);
-      return { launch, rocket: rocket as any };
+      return { launch, rocket: rocket as Rocket };
     },
     enabled: !!id,
   });

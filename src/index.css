@@ -5,9 +5,7 @@
   --tooltip-bg: #0f172a;
 }
 
-@config {
-  darkMode: 'class';
-}
+@variant dark (&:where(.dark, .dark *));
 
 body {
   @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors duration-200;

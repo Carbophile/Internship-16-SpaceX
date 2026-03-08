@@ -16,6 +16,11 @@ export interface Launch {
   };
   rocket: string;
   flight_number: number;
+  failures: Array<{
+    time: number;
+    altitude: number | null;
+    reason: string;
+  }>;
 }
 
 export interface PaginatedResponse<T> {
@@ -40,4 +45,29 @@ export interface Ship {
   image: string | null;
   home_port: string;
   status: string | null;
+  mmsi: number | null;
+  mass_kg: number | null;
+  year_built: number | null;
+  roles: string[];
+  imo: number | null;
+  abs: number | null;
+  class: number | null;
+}
+
+export interface Rocket {
+  id: string;
+  name: string;
+}
+
+export interface Company {
+  name: string;
+  founder: string;
+  valuation: number;
+  employees: number;
+  summary: string;
+  headquarters: {
+    address: string;
+    city: string;
+    state: string;
+  };
 }
