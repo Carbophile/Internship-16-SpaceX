@@ -2,6 +2,11 @@
 
 @theme {
   --color-brand: #06b6d4;
+  --tooltip-bg: #0f172a;
+}
+
+@config {
+  darkMode: 'class';
 }
 
 body {
